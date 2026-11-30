@@ -1140,8 +1140,17 @@ Procedure
 
 You can manually add IBM Z® agents with RHEL KVM. Only use this procedure for IBM Z® clusters with RHEL KVM.
 
-> [!NOTE]
-> The `nmstateconfig` parameter must be configured for the KVM boot.
+<div class="note">
+
+<div class="title">
+
+</div>
+
+- The `nmstateconfig` parameter must be configured for the KVM boot.
+
+- OpenShift Container Platform 5.0.0 has a known issue that affects Agent-based Installer deployments for IBM Z® clusters on RHEL KVM. This known issue is resolved in OpenShift Container Platform 5.0.1. Use OpenShift Container Platform 5.0.1 or later.
+
+</div>
 
 <div>
 

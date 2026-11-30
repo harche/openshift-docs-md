@@ -253,6 +253,11 @@ You must provision and replace these compute nodes manually. Before you add the 
 
 For more information, see [Add compute machines without vSphere integration](../machine_management/user_infra/adding-bare-metal-compute-vsphere-user-infra.xml#adding-bare-metal-compute-vsphere-user-infra).
 
+Azure Spot VM Rebalance notifications
+With this release, machine sets running on Azure Spot Plus VMs have an additional `rebalance` event type that provides up to 15 minutes of notice before the VM is terminated.
+
+For more information, see [Machine sets that deploy machines as Spot VMs](../machine_management/creating_machinesets/creating-machineset-azure.xml#machineset-non-guaranteed-instance_creating-machineset-azure).
+
 ## Networking
 
 Gateway API CRDs updated to version 1.5.1

@@ -243,7 +243,11 @@ As an administrator, you can manually set `system-reserved` CPU and memory resou
 By default, OpenShift Container Platform uses a script on each worker node to automatically determine the optimal `system-reserved` CPU and memory resources for nodes associated with a specific machine config pool and update the nodes with those values. The script runs on node start up.
 
 > [!IMPORTANT]
-> If you updated your cluster from a version earlier than 4.21, automatic allocation of system resources is disabled by default. To enable the feature, delete the `50-worker-auto-sizing-disabled` machine config.
+> If you updated your cluster from a version earlier than 4.21, automatic allocation of system resources is disabled by default.
+>
+> - To enable the feature for worker nodes, delete the `50-worker-auto-sizing-disabled` machine config.
+>
+> - To enable the feature for control plane nodes, create a `KubeletConfig` custom resource (CR) to set the `spec.autoSizingReserved` parameter to `true`. Enabling the feature for control plane nodes might cause resource starvation on those nodes. For information on using `KubeletConfig` CRs, see "Configuring MCO-related custom resources".
 
 However, you can manually set these values by using a `KubeletConfig` custom resource (CR) that includes a set of `<resource_type>=<resource_quantity>` pairs (for example, `cpu=200m,memory=512Mi`). You must use the `spec.autoSizingReserved: false` parameter in the `KubeletConfig` CR to override the default OpenShift Container Platform behavior of automatically setting the `systemReserved` values.
 
@@ -378,3 +382,5 @@ Verification
 - [Create a KubeletConfig CR to edit kubelet parameters](../../machine_configuration/machine-configs-custom.xml#create-a-kubeletconfig-crd-to-edit-kubelet-parameters_machine-configs-custom)
 
 - [Node metrics data (Kubernetes documentation)](https://kubernetes.io/docs/reference/instrumentation/node-metrics/)
+
+- [Configuring MCO-related custom resources](../../machine_configuration/machine-configs-custom.xml#machine-configs-custom)

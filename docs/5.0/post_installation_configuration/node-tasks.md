@@ -3207,7 +3207,7 @@ Specifies that the memory request is `256Mi` because the `memoryRequestToLimitPe
 
 You can use the OpenShift Container Platform web console to install the Cluster Resource Override Operator to help you control overcommit in your cluster.
 
-By default, the installation process creates a Cluster Resource Override Operator pod on a worker node in the `clusterresourceoverride-operator` namespace. You can move this pod to another node, such as an infrastructure node, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".
+By default, the installation process creates a Cluster Resource Override Operator pod on a worker node in the `openshift-cluster-resource-override` namespace. You can move this pod to another node, such as an infrastructure node, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".
 
 <div>
 
@@ -3229,27 +3229,19 @@ Procedure
 
 </div>
 
-1.  In the OpenShift Container Platform web console, navigate to **Home** → **Projects**
-
-    1.  Click **Create Project**.
-
-    2.  Specify `clusterresourceoverride-operator` as the name of the project.
-
-    3.  Click **Create**.
-
-2.  Navigate to **Ecosystem** → **Software Catalog**.
+1.  Navigate to **Ecosystem** → **Software Catalog**.
 
     1.  Choose **ClusterResourceOverride Operator** from the list of available Operators and click **Install**.
 
     2.  On the **Install Operator** page, make sure **A specific Namespace on the cluster** is selected for **Installation Mode**.
 
-    3.  Make sure **clusterresourceoverride-operator** is selected for **Installed Namespace**.
+    3.  Select **Operator recommended Namespace: openshift-cluster-resource-override**.
 
     4.  Select an **Update Channel** and **Approval Strategy**.
 
     5.  Click **Install**.
 
-3.  On the **Installed Operators** page, click **ClusterResourceOverride**.
+2.  On the **Installed Operators** page, click **ClusterResourceOverride**.
 
     1.  On the **ClusterResourceOverride Operator** details page, click **Create ClusterResourceOverride**.
 
@@ -3284,7 +3276,7 @@ Procedure
 
     3.  Click **Create**.
 
-4.  Check the current state of the admission webhook by checking the status of the cluster custom resource:
+3.  Check the current state of the admission webhook by checking the status of the cluster custom resource:
 
     1.  On the **ClusterResourceOverride Operator** page, click **cluster**.
 
@@ -3334,7 +3326,7 @@ Procedure
 
 You can use the OpenShift CLI to install the Cluster Resource Override Operator to help you control overcommit in your cluster.
 
-By default, the installation process creates a Cluster Resource Override Operator pod on a worker node in the `clusterresourceoverride-operator` namespace. You can move this pod to another node, such as an infrastructure node, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".
+By default, the installation process creates a Cluster Resource Override Operator pod on a worker node in the `openshift-cluster-resource-override` namespace. You can move this pod to another node, such as an infrastructure node, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".
 
 <div>
 
@@ -3364,7 +3356,7 @@ Procedure
         apiVersion: v1
         kind: Namespace
         metadata:
-          name: clusterresourceoverride-operator
+          name: openshift-cluster-resource-override
         ```
 
     2.  Create the namespace:
@@ -3387,11 +3379,11 @@ Procedure
         apiVersion: operators.coreos.com/v1
         kind: OperatorGroup
         metadata:
-          name: clusterresourceoverride-operator
-          namespace: clusterresourceoverride-operator
+          name: openshift-cluster-resource-override
+          namespace: openshift-cluster-resource-override
         spec:
           targetNamespaces:
-            - clusterresourceoverride-operator
+            - openshift-cluster-resource-override
         ```
 
     2.  Create the Operator Group:
@@ -3415,7 +3407,7 @@ Procedure
         kind: Subscription
         metadata:
           name: clusterresourceoverride
-          namespace: clusterresourceoverride-operator
+          namespace: openshift-cluster-resource-override
         spec:
           channel: "stable"
           name: clusterresourceoverride
@@ -3435,12 +3427,12 @@ Procedure
         $ oc create -f cro-sub.yaml
         ```
 
-4.  Create a `ClusterResourceOverride` custom resource (CR) object in the `clusterresourceoverride-operator` namespace:
+4.  Create a `ClusterResourceOverride` custom resource (CR) object in the `openshift-cluster-resource-override` namespace:
 
-    1.  Change to the `clusterresourceoverride-operator` namespace.
+    1.  Change to the `openshift-cluster-resource-override` namespace.
 
         ``` terminal
-        $ oc project clusterresourceoverride-operator
+        $ oc project openshift-cluster-resource-override
         ```
 
     2.  Create a `ClusterResourceOverride` object YAML file (for example, cro-cr.yaml) for the Cluster Resource Override Operator:
@@ -3487,7 +3479,7 @@ Procedure
 5.  Verify the current state of the admission webhook by checking the status of the cluster custom resource.
 
     ``` terminal
-    $ oc get clusterresourceoverride cluster -n clusterresourceoverride-operator -o yaml
+    $ oc get clusterresourceoverride cluster -n openshift-cluster-resource-override -o yaml
     ```
 
     The `mutatingWebhookConfigurationRef` section displays when the webhook is called.
@@ -3550,7 +3542,7 @@ The Cluster Resource Override Operator requires a `ClusterResourceOverride` cust
 
 If pods in that namespace need ratios that differ from the cluster-wide `ClusterResourceOverride` object, create a `ResourceOverride` object, which applies its own ratios to pods in the same namespace that have a matching pod selector. For more information, see "Namespace-level resource overrides".
 
-By default, the installation process creates two Cluster Resource Override pods on the control plane nodes in the `clusterresourceoverride-operator` namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".
+By default, the installation process creates three Cluster Resource Override pods on the control plane nodes in the `openshift-cluster-resource-override` namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".
 
 <div>
 
@@ -4476,7 +4468,7 @@ Procedure
     `spec.kubeletConfig.imageGCHighThresholdPercent`
     Specifies the percent of disk usage, expressed as an integer, that triggers image garbage collection. This value must be greater than the `imageGCLowThresholdPercent` value.
 
-    `spec.kubeletConfig.imageGCHighThresholdPercent`
+    `spec.kubeletConfig.imageGCLowThresholdPercent`
     Specifies the percent of disk usage, expressed as an integer, to which image garbage collection attempts to free. This value must be less than the `imageGCHighThresholdPercent` value.
 
 2.  Run the following command to create the CR:

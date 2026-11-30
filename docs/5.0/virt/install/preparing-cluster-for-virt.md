@@ -70,10 +70,22 @@ OpenShift Virtualization is compatible with various public cloud platforms. Each
 </ul></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>Azure Red Hat OpenShift (ARO)</p></td>
+<td style="text-align: left;"><p>Azure Red Hat OpenShift (ARO), full-service model</p></td>
 <td style="text-align: left;"><p>GA</p></td>
 <td style="text-align: left;"><ul>
 <li><p>ODF</p></li>
+<li><p>ANF</p></li>
+</ul></td>
+<td style="text-align: left;"><ul>
+<li><p><a href="https://learn.microsoft.com/en-us/azure/openshift/howto-create-openshift-virtualization">OpenShift Virtualization for Azure Red Hat OpenShift (preview)</a> in the Microsoft documentation</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>Self-managed {OCP} deployed on Microsoft Azure Boost instances</p></td>
+<td style="text-align: left;"><p>GA</p></td>
+<td style="text-align: left;"><ul>
+<li><p>ODF</p></li>
+<li><p>ANF</p></li>
 </ul></td>
 <td style="text-align: left;"><ul>
 <li><p><a href="https://learn.microsoft.com/en-us/azure/openshift/howto-create-openshift-virtualization">OpenShift Virtualization for Azure Red Hat OpenShift (preview)</a> in the Microsoft documentation</p></li>
@@ -100,6 +112,19 @@ Bare-metal instances or servers offered by other cloud providers are not support
 
 > [!TIP]
 > For platform-specific networking information, see "Networking overview" in the Additional resources section.
+
+## Support for OpenShift Virtualization on self-managed {OCP} on Microsoft Azure Boost instances
+
+In addition to the full-service model on ARO, Red Hat supports OpenShift Virtualization on self-managed {OCP} running on Microsoft Azure Boost instances.
+
+This support is for a self-managed operator on a self-managed {OCP-short} cluster. The customer manages the control plane, underlying OS, and the cluster health.
+
+The deployment should follow the architecture, sizing, and deployment guidelines specified for ARO.
+
+> [!NOTE]
+> Running OpenShift Virtualization on self-managed {OCP} on Boost instances is optimized for standard enterprise applications, with no high-performance requirements.
+>
+> For running I/O-intensive workloads, consult with a Red Hat representative about additional tuning.
 
 # OpenShift Virtualization on AWS bare metal
 

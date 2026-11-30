@@ -2273,7 +2273,7 @@ Verification
 
 ## Move the Cluster Resource Override Operator pods
 
-By default, the Cluster Resource Override Operator installation process creates an Operator pod and two Cluster Resource Override pods on nodes in the `clusterresourceoverride-operator` namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed.
+By default, the Cluster Resource Override Operator installation process creates an Operator pod and two Cluster Resource Override pods on nodes in the `openshift-cluster-resource-override` namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed.
 
 The following example shows that the Cluster Resource Override pods are deployed to control plane nodes.
 
@@ -2312,7 +2312,7 @@ Procedure
     1.  Edit the CR:
 
         ``` terminal
-        $ oc edit -n clusterresourceoverride-operator subscriptions.operators.coreos.com clusterresourceoverride
+        $ oc edit -n openshift-cluster-resource-override subscriptions.operators.coreos.com clusterresourceoverride
         ```
 
     2.  Add a node selector to match the node role label on the node where you want to install the Cluster Resource Override Operator pod:
@@ -2322,7 +2322,7 @@ Procedure
         kind: Subscription
         metadata:
           name: clusterresourceoverride
-          namespace: clusterresourceoverride-operator
+          namespace: openshift-cluster-resource-override
         # ...
         spec:
           config:
@@ -2343,7 +2343,7 @@ Procedure
     > kind: Subscription
     > metadata:
     >   name: clusterresourceoverride
-    >   namespace: clusterresourceoverride-operator
+    >   namespace: openshift-cluster-resource-override
     > # ...
     > spec:
     >   config:
@@ -2365,7 +2365,7 @@ Procedure
     1.  Edit the CR:
 
         ``` terminal
-        $ oc edit ClusterResourceOverride cluster -n clusterresourceoverride-operator
+        $ oc edit ClusterResourceOverride cluster -n openshift-cluster-resource-override
         ```
 
     2.  Add a node selector to match the node role label on the infra node:
@@ -2441,7 +2441,7 @@ Verification
 - You can verify that the pods have moved by using the following command:
 
   ``` terminal
-  $ oc get pods -n clusterresourceoverride-operator -o wide
+  $ oc get pods -n openshift-cluster-resource-override -o wide
   ```
 
   The Cluster Resource Override pods are now deployed to the infra nodes.

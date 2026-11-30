@@ -806,13 +806,13 @@ See the *mirror registry for Red Hat OpenShift* 3.0 release notes for informati
 
 ### Mirror registry for Red Hat OpenShift 3.0.0 (Technology Preview)
 
-Issued: TBA September 2026
+Issued: 23 November 2026
 
-*Mirror registry for Red Hat OpenShift* 3.0 is now available with Red Hat Quay TBD.
+*Mirror registry for Red Hat OpenShift* 3.0 is now available.
 
 The following advisory is available for the *mirror registry for Red Hat OpenShift*:
 
-- [RHBA-2026:TBA - mirror registry for Red Hat OpenShift 3.0.0](https://access.redhat.com/errata/RHBA-2026:TBA)
+- [RHBA-2026:102615 - mirror registry for Red Hat OpenShift 3.0.0](https://access.redhat.com/errata/RHBA-2026:102615)
 
 The following new features are available with *mirror registry for Red Hat OpenShift* 3.0:
 

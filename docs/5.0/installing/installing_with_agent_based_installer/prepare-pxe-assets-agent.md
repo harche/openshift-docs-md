@@ -502,6 +502,9 @@ Procedure
 
     - For the `ip` parameter, assign the IP address automatically using DHCP, or manually assign the IP address, as described in "Installing a cluster with z/VM on IBM Z® and IBM® LinuxONE".
 
+      > [!NOTE]
+      > In OpenShift Container Platform 5.0.0, `ai.ip_cfg_override=1` is a required kernel parameter for an Agent-based Installer deployment on IBM Z® with z/VM.
+
     - The default for `zfcp.allow_lun_scan` is `1`. Omit this entry when using an OSA network adapter.
 
     - For installations on DASD-type disks, use `rd.dasd` to specify the DASD where Red Hat Enterprise Linux CoreOS (RHCOS) is to be installed. Omit this entry for FCP-type disks.
@@ -570,8 +573,17 @@ Additional resources
 
 You can manually add IBM Z® agents with RHEL KVM. Only use this procedure for IBM Z® clusters with RHEL KVM.
 
-> [!NOTE]
-> The `nmstateconfig` parameter must be configured for the KVM boot.
+<div class="note">
+
+<div class="title">
+
+</div>
+
+- The `nmstateconfig` parameter must be configured for the KVM boot.
+
+- OpenShift Container Platform 5.0.0 has a known issue that affects Agent-based Installer deployments for IBM Z® clusters on RHEL KVM. This known issue is resolved in OpenShift Container Platform 5.0.1. Use OpenShift Container Platform 5.0.1 or later.
+
+</div>
 
 <div>
 
@@ -730,6 +742,9 @@ Procedure
     - For the `coreos.live.rootfs_url` artifact, specify the matching `rootfs` artifact for the `kernel` and `initramfs` that you are starting. Only HTTP and HTTPS protocols are supported.
 
     - For the `ip` parameter, manually assign the IP address, as described in "Installing a cluster with z/VM on IBM Z and IBM LinuxONE".
+
+      > [!NOTE]
+      > In OpenShift Container Platform 5.0.0, `ai.ip_cfg_override=1` is a required kernel parameter for an Agent-based Installer deployment on IBM Z® with an LPAR.
 
     - For installations on DASD-type disks, use `rd.dasd` to specify the DASD where Red Hat Enterprise Linux CoreOS (RHCOS) is to be installed. For installations on FCP-type disks, use `rd.zfcp=<adapter>,<wwpn>,<lun>` to specify the FCP disk where RHCOS is to be installed.
 

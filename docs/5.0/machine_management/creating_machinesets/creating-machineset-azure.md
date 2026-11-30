@@ -587,6 +587,9 @@ You can save on costs by creating a compute machine set running on Microsoft Azu
 
 Azure can terminate a Spot VM at any time. Azure gives a 30-second warning to the user when an interruption occurs. OpenShift Container Platform begins to remove the workloads from the affected instances when Azure issues the termination warning.
 
+> [!NOTE]
+> If you have opted in to Azure Spot Plus, the Spot Plus VMs use an additional `rebalance` event type that provides up to 15 minutes of warning before a Spot VM is terminated.
+
 Interruptions can occur when using Spot VMs for the following reasons:
 
 - The instance price exceeds your maximum price
