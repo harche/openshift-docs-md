@@ -499,3 +499,5 @@ Verification
 - [Understanding custom metrics autoscaler triggers](../../nodes/cma/nodes-cma-autoscaling-custom-trigger.xml#nodes-cma-autoscaling-custom-overview-trigger)
 
 - [Understanding custom metrics autoscaler trigger authentications](../../nodes/cma/nodes-cma-autoscaling-custom-trigger-auth.xml#nodes-cma-autoscaling-custom-trigger-auth)
+
+- [Scaling applications based on HTTP traffic](../../nodes/cma/nodes-cma-autoscaling-custom-http-add-on.xml#nodes-cma-autoscaling-custom-http-add-on)

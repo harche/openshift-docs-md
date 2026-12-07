@@ -1475,6 +1475,8 @@ Additional resources
 
 - [containers-registries.d(5) manual](https://github.com/containers/container-libs/blob/main/image/docs/containers-registries.d.5.md)
 
+- [Manage secure signatures with Sigstore](../nodes/nodes-sigstore-using.xml#nodes-sigstore-using)
+
 </div>
 
 ## Disabling signature mirroring for oc-mirror plugin v2

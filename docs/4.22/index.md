@@ -1284,6 +1284,7 @@
   - [Understanding the custom metrics autoscaler triggers](nodes/cma/nodes-cma-autoscaling-custom-trigger.md)
   - [Understanding custom metrics autoscaler trigger authentications](nodes/cma/nodes-cma-autoscaling-custom-trigger-auth.md)
   - [Understanding how to add custom metrics autoscalers](nodes/cma/nodes-cma-autoscaling-custom-adding.md)
+  - [Scaling applications based on HTTP traffic](nodes/cma/nodes-cma-autoscaling-custom-http-add-on.md)
   - [Pausing the custom metrics autoscaler](nodes/cma/nodes-cma-autoscaling-custom-pausing.md)
   - [Gathering audit logs](nodes/cma/nodes-cma-autoscaling-custom-audit-log.md)
   - [Gathering debugging data](nodes/cma/nodes-cma-autoscaling-custom-debugging.md)
@@ -1352,7 +1353,7 @@
 - **Worker nodes for single-node OpenShift clusters**
   - [Adding worker nodes to single-node OpenShift clusters](nodes/nodes/nodes-sno-worker-nodes.md)
 - [Node metrics dashboard](nodes/nodes-dashboard-using.md)
-- [Manage secure signatures with sigstore](nodes/nodes-sigstore-using.md)
+- [Manage secure signatures with Sigstore](nodes/nodes-sigstore-using.md)
 
 ### Windows Container Support for OpenShift
 

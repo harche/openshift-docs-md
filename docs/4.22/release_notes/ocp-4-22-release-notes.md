@@ -1358,6 +1358,56 @@ Additional resources
 
 </div>
 
+## RHSA-2026:103453 - OpenShift Container Platform 4.17.24 bug fix and security update
+
+Issued: 30 November 2026
+
+OpenShift Container Platform release 4.17.24 is now available. The list of fixed bugs that are included in the update is documented in the [RHSA-2026:103453](https://access.redhat.com/errata/RHSA-2026:103453) advisory. The RPM packages that are included in the update are provided by the [RHSA-2026:103451](https://access.redhat.com/errata/RHSA-2026:103451) advisory.
+
+Space precluded documenting all of the container images for this release in the advisory.
+
+You can view the container images in this release by running the following command:
+
+``` terminal
+$ oc adm release info 4.22.24 --pullspecs
+```
+
+### Enhancements
+
+- With this release, OpenShift Container Platform 4.22 users receive Extended Update Support (EUS) alerts such as for potential cluster disruptions during EUS-to-EUS upgrades to OpenShift Container Platform 5.1 because `SELinuxMount` is enabled. The alert is backported from OpenShift Container Platform 5.1 to inform users of the potential issue without requiring a full code backport. ([OCPBUGS-133478](https://issues.redhat.com/browse/OCPBUGS-133478))
+
+### Fixed issues
+
+- Before this update, a security fix for a server-side request forgery (SSRF) vulnerability blocked access to Helm chart repositories, chart archives, and Open Container Initiative (OCI) registries on private networks. As a consequence, `ProjectHelmChartRepository` resources that pointed to internal Helm registries, such as registries on private IPv4 networks (RFC 1918), failed validation in the web console. With this release, the SSRF protection permits requests to private network addresses and in-cluster service names, but still blocks requests to `localhost`, loopback addresses, unspecified addresses, cloud metadata addresses, and Kubernetes API service names. As a result, you can use Helm chart repositories and registries on private networks. A chart URL must use an OCI scheme, or an HTTP or HTTPS scheme with a path that ends in `.tgz` or `.tar.gz`. A repository index URL must have a path that ends in `/index.yaml`. ([OCPBUGS-128587](https://redhat.atlassian.net/browse/OCPBUGS-128587))
+
+- Before this update, the Ingress Controller router skipped any `EndpointSlices` with the fully qualified domain name (FQDN) `addressType` as part of a security fix. As a result, routes backed by a service using FQDN-based `EndpointSlice` objects returned `HTTP 503` errors because the HAProxy backend had no endpoints. With this release, the `hostnameTargetReferencePolicy` field is added to the `IngressController` custom resource to control this behavior. The `hostnameTargetReferencePolicy` field is in the unsupported override. The default value, `DenyAll`, preserves the security fix and rejects FQDN-based endpoints. If your workload depends on FQDN-based `EndpointSlice` objects, you can set this field to `AllowAll` to disable endpoint address validation and restore access to those routes. Only set this field for trusted endpoint targets. ([OCPBUGS-132544](https://issues.redhat.com/browse/OCPBUGS-132544))
+
+- Before this release, the `ignore-namespaces` list for the `multus-admission-controller` was never recomputed for namespaces that began qualifying after the first reconcile pass for the network Operator. These namespaces included the label `openshift.io/cluster-monitoring=true` and the annotation `workload.openshift.io/allowed=management`. As a consequence, refreshing the list required a restart of the Cluster Network Operator (CNO) pod. With this release, the list is refreshed without requiring a restart of the pod. ([OCPBUGS-132723](https://issues.redhat.com/browse/OCPBUGS-132723))
+
+- Before this update, the Control Plane Operator could include Amazon Web Services (AWS) Local Zone subnets when creating or modifying virtual private cloud (VPC) endpoints for hosted control planes, causing AWS to reject the request and endpoint reconciliation to fail. With this update, when multiple candidate subnets are configured, subnets known to be outside the configured region standard availability zones are excluded before endpoint subnet selection. As a result, endpoint reconciliation can proceed using eligible standard availability zone subnets. ([OCPBUGS-132919](https://issues.redhat.com/browse/OCPBUGS-132919))
+
+- Before this update, clicking the **Create a virtual machines network using this physical network** row action on the **Physical networks** page did not create a virtual machines network because the action navigated to a relative URL that matched no route. The action was also offered when the KubeVirt console plugin was not installed. With this release, the action navigates to the correct form and is shown only when the KubeVirt console plugin is installed. As a result, you can create a virtual machines network from a physical network as expected. ([OCPBUGS-134123](https://issues.redhat.com/browse/OCPBUGS-134123))
+
+- Before this update, mirror replacements from overlapping ICSP/IDMS definitions could be emitted in different orders. As a consequence, the generated `OPENSHIFT_IMG_OVERRIDES` value could change between reconciliations despite equivalent mirror mappings, which caused repeated Control Plane Operator rollouts. With this release, mirror replacement entries are sorted deterministically when generating `OPENSHIFT_IMG_OVERRIDES` values. As a result, equivalent mirror configurations produce a stable value, which avoids unnecessary Control Plane Operator rollouts. ([OCPBUGS-138212](https://issues.redhat.com/browse/OCPBUGS-138212))
+
+- Before this update, when the hardware configuration restarted a process, the `linuxptp-daemon` could attempt to stop the process before the process structure was fully populated. As a consequence, the `linuxptp-daemon` could deadlock. With this release, locks are added so a process cannot be stopped before it fully starts. As a result, processes are closed properly and do not deadlock the `linuxptp-daemon`. ([OCPBUGS-138360](https://issues.redhat.com/browse/OCPBUGS-138360))
+
+- Before this update, the KubeVirt CSI driver reported `CreateVolume` success before the infrastructure persistent volume claim (PVC) was bound, so infrastructure provisioning errors, such as quota failures, never reached the guest cluster. As a consequence, tenant clusters could receive volumes that were not actually provisioned, and failures went undetected. With this release, the driver detects failures in infrastructure provisioning and propagates them to tenant cluster provisioning. As a result, errors such as quota failures are reported to the guest cluster instead of being silently lost. ([OCPBUGS-140048](https://issues.redhat.com/browse/OCPBUGS-140048))
+
+- Before this update, the Cluster Autoscaler Cluster API provider could repeatedly reduce a node group target size for the same pending machine, potentially reducing the group to its minimum size. With this release, the provider skips pending machines that are already marked for deletion. The provider also skips stale pending-machine deletion requests for machines that have since registered as nodes, so that those nodes go through the normal scale-down checks. ([OCPBUGS-140546](https://issues.redhat.com/browse/OCPBUGS-140546))
+
+- Before this update, the `ovnkube-control-plane` deployment required replicas to be spread across different availability zones. As a consequence, on a single-zone management cluster, replicas could be prevented from being scheduled. With this release, replicas are required to run on different nodes, while zone separation is preferred rather than required. As a result, replicas can be scheduled on distinct nodes within the same zone, retaining a preference for zone separation when available. ([OCPBUGS-141138](https://issues.redhat.com/browse/OCPBUGS-141138))
+
+- Before this update, the Vertical Pod Autoscaler Operator could fail to start and enter a `CrashLoopBackOff` state when its embedded version contained an all-numeric Git commit hash beginning with `0`. As a consequence, the version parser rejected the hash as an invalid prerelease identifier. With this update, the hash is recorded as build metadata, which permits a leading `0`, and prevents the startup failure. ([OCPBUGS-141622](https://redhat.atlassian.net/browse/OCPBUGS-141622))
+
+- Before this update, when a boundary clock (T-BC) Digital Phase-Locked Loop (DPLL) exited holdover, the offset qualification was evaluated against the legacy `maxOffsetThreshold` value in addition to the holdover free-run bound. The two checks could disagree with certain threshold combinations. As a consequence, upon holdover exit, a leading T-BC clock that had relocked within specification reported a spurious `FREERUN` instead of transitioning directly from `HOLDOVER` to `LOCKED`. With this release, the `maxOffsetThreshold` window is removed from the DPLL decision path, and phase offset qualification is based solely on the holdover free-run bound (`LocalMaxHoldoverOffSet`). This action is consistent with the other holdover qualification checks. As a result, a T-BC clock that relocks within its holdover bounds transitions directly from `HOLDOVER` to `LOCKED` without reporting a spurious `FREERUN`. ([OCPBUGS-145532](https://issues.redhat.com/browse/OCPBUGS-145532))
+
+- Before this update, control-plane metrics forwarding for hosted control planes could generate high cross-availability-zone data transfer costs because metrics scrape responses were transferred uncompressed. With this release, control-plane metrics scrape responses are GZip-compressed when the scraper requests GZip. As a result, the data transferred by metrics forwarding is reduced, and clients that do not request GZip continue to receive uncompressed responses. ([OCPBUGS-145533](https://issues.redhat.com/browse/OCPBUGS-145533))
+
+### Updating
+
+To update an OpenShift Container Platform 4.22 cluster to this latest release, see [Updating a cluster using the CLI](../updating/updating_a_cluster/updating-cluster-cli.xml#updating-cluster-cli).
+
 ## RHSA-2026:95347 - OpenShift Container Platform 4.17.22 bug fix and security update
 
 Issued: 5 November 2026
@@ -1407,6 +1457,12 @@ You can view the container images in this release by running the following comma
 ``` terminal
 $ oc adm release info 4.22.21 --pullspecs
 ```
+
+### Enhancements
+
+- With this release, when deploying a cluster without an external registry, you can now configure networking details before you download the ISO so that the configurations are embedded in the file.
+
+  For more information, see [Installing a cluster without an external registry](../installing/installing_with_agent_based_installer/installing-ove.xml#installing-ove).
 
 ### Fixed issues
 

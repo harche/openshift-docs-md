@@ -27,6 +27,14 @@ Red Hat build of Kueue version 1.1 and later is supported on the following plat
 > [!IMPORTANT]
 > Currently, Red Hat build of Kueue is not supported on Red Hat build of MicroShift (MicroShift).
 
+# Release notes for Red Hat build of Kueue version 1.5.1
+
+Red Hat build of Kueue version 1.5.1 is a generally available release that is supported on OpenShift Container Platform versions 4.18 and later. Red Hat build of Kueue version 1.5.1 uses [Kueue](https://kueue.sigs.k8s.io/docs/overview/) version 0.19.
+
+## Fixed issues
+
+Updates Operator and Operand images to the latest Red Hat Universal Base Image (UBI) layers to incorporate security fixes.
+
 # Release notes for Red Hat build of Kueue version 1.5
 
 Red Hat build of Kueue version 1.5 is a generally available release that is supported on OpenShift Container Platform versions 4.18 and later. Red Hat build of Kueue version 1.5 uses [Kueue](https://kueue.sigs.k8s.io/docs/overview/) version 0.19.

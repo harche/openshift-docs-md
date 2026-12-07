@@ -4,6 +4,84 @@ These release notes track the development of External Secrets Operator.
 
 For more information, see [External Secrets Operator overview](../../security/external_secrets_operator/index.xml#external-secrets-operator-about).
 
+# Release notes for External Secrets Operator for Red Hat OpenShift 1.3.0
+
+Review the new features and resolved issues in External Secrets Operator for Red Hat OpenShift 1.3.0 to plan your deployment or upgrade.
+
+Issued: 2026-11-23
+
+The following advisories are available for the External Secrets Operator for Red Hat OpenShift 1.3.0:
+
+- [RHBA-2026:102217](https://access.redhat.com/errata/RHBA-2026:102217)
+
+- [RHBA-2026:102216](https://access.redhat.com/errata/RHBA-2026:102216)
+
+- [RHBA-2026:102215](https://access.redhat.com/errata/RHBA-2026:102215)
+
+- [RHBA-2026:102276](https://access.redhat.com/errata/RHBA-2026:102276)
+
+Version 1.3.0 of the External Secrets Operator for Red Hat OpenShift is based on the upstream external-secrets version v2.12.0 and bitwarden-sdk-server v0.8.1.
+
+## New features and enhancements
+
+**Per-component replica scaling with leader election**
+
+With this release, you can set the desired number of pod replicas for each operand component through the `ExternalSecretsConfig` custom resource (CR). Set the `spec.controllerConfig.componentConfigs[].deploymentConfigs.replicas` field for any of the following components:
+
+- `ExternalSecretsCoreController`
+
+- `Webhook`
+
+- `CertController`
+
+- `BitwardenSDKServer`
+
+Valid values are from 1 through 10. The default replica count is 1 if you omit this field.
+
+By default, the Operator enables leader election for the `ExternalSecretsCoreController` and `CertController` components at every replica count. Container argument overrides can change this setting. With leader election enabled, one replica of each controller reconciles at a time, including during rolling updates. The `Webhook` and `BitwardenSDKServer` components do not use leader election, regardless of the replica count.
+
+**advancedOverrides for external-secrets-components**
+
+The `ExternalSecretsConfig` CR supports an `advancedOverrides` field for each entry in the `spec.controllerConfig.componentConfigs` list. Set this field only when dedicated fields do not provide the deployment settings you need. The Operator applies the value as a strategic merge patch onto the operator-generated `Deployment` for that component.
+
+Only the following field paths are allowed:
+
+- `spec.template.spec.affinity`
+
+- `spec.template.spec.tolerations`
+
+- `spec.template.spec.nodeSelector`
+
+- `spec.template.spec.topologySpreadConstraints`
+
+- `spec.template.spec.containers[*].args`
+
+- `spec.template.spec.containers[*].resources`
+
+If you set a field that is outside this allowlist, validation fails and the External Secrets Operator reports a `Degraded` condition on the `ExternalSecretsConfig` CR. If a dedicated field and the `advancedOverrides` field configure the same setting, the `advancedOverrides` value takes precedence.
+
+**External Secrets Operator for Red Hat OpenShift Transport Layer Security profile support**
+
+To apply the cluster Transport Layer Security (TLS) profile, set `spec.tlsAdherence` to `StrictAllComponents` in the `APIServer` resource named `cluster`. The External Secrets Operator and the operands use the `Intermediate` profile if you enable cluster-wide adherence and omit `spec.tlsSecurityProfile`.
+
+The Operator and operands use their default TLS settings when you omit `spec.tlsAdherence` or set it to `LegacyAdheringComponentsOnly`. Explicit operand TLS arguments take precedence over the cluster profile settings for that component.
+
+## Fixed issues
+
+- Before this release, secondary watch predicates for managed and watched resources could evaluate only one side of an update event. As a result, some label or resource changes that should have triggered reconciliation were missed. With this release, update predicates evaluate both the old and new objects so that qualifying changes enqueue reconciliation as expected.
+
+- Before this release, some provider requests bypassed the configured proxy during validation of `SecretStore` or `ClusterSecretStore` resources. As a result, validation could time out when the network blocked direct connections. With this release, affected requests honor the proxy settings. As a result, validation can succeed when the provider is reachable through the proxy.
+
+  The affected requests use these proxy environment variables:
+
+  - `HTTP_PROXY`
+
+  - `HTTPS_PROXY`
+
+  - `NO_PROXY` for destinations that bypass the proxy
+
+    ([OCPBUGS-91653](https://redhat.atlassian.net/browse/OCPBUGS-91653))
+
 # Release notes for External Secrets Operator for Red Hat OpenShift 1.2.1
 
 External Secrets Operator for Red Hat OpenShift 1.2.1 is based on the upstream external-secrets version v2.5.0.

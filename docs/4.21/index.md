@@ -1240,6 +1240,7 @@
   - [Understanding the custom metrics autoscaler triggers](nodes/cma/nodes-cma-autoscaling-custom-trigger.md)
   - [Understanding custom metrics autoscaler trigger authentications](nodes/cma/nodes-cma-autoscaling-custom-trigger-auth.md)
   - [Understanding how to add custom metrics autoscalers](nodes/cma/nodes-cma-autoscaling-custom-adding.md)
+  - [Scaling applications based on HTTP traffic](nodes/cma/nodes-cma-autoscaling-custom-http-add-on.md)
   - [Pausing the custom metrics autoscaler](nodes/cma/nodes-cma-autoscaling-custom-pausing.md)
   - [Gathering audit logs](nodes/cma/nodes-cma-autoscaling-custom-audit-log.md)
   - [Gathering debugging data](nodes/cma/nodes-cma-autoscaling-custom-debugging.md)

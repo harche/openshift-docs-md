@@ -14,6 +14,8 @@ You can use the `must-gather` tool to collect data about the Custom Metrics Auto
 
 - The Custom Metric Autoscaler Operator CRD objects.
 
+When the HTTP add-on is enabled, the must-gather data includes the HTTP add-on pods in that namespace.
+
 # Gather debugging data
 
 When troubleshooting issues with the Custom Metrics Autoscaler Operator, you can use the `must-gather` tool to collect diagnostic information. The tool gathers resource definitions, pod logs, and configuration details that help identify problems or can be shared with Red Hat Support for assistance.

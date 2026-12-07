@@ -60,6 +60,28 @@ Procedure
 
 </div>
 
+## Hide left navigation menu of the OpenShift Container Platform web console
+
+You can hide the left navigation menu of the OpenShift Container Platform web console to increase the viewing area of the **VirtualMachines** page.
+
+<div>
+
+<div class="title">
+
+Procedure
+
+</div>
+
+1.  In the left navigation menu, navigate to **Virtualization** → **Settings**. Open the **User** tab and the **General** section.
+
+2.  Click the **Auto-hide navigation menu** toggle.
+
+    The navigation menu is hidden when you open the **VirtualMachines** page.
+
+3.  To display the left navigation menu when the **VirtualMachines** page is open, click the menu icon in the upper-left corner of the screen.
+
+</div>
+
 # Search for virtual machines by using the web console
 
 You can search for virtual machines (VMs) from the search bar on the **VirtualMachines** page of the OpenShift Container Platform web console. Filters narrow the list by name, project, status, and other attributes.

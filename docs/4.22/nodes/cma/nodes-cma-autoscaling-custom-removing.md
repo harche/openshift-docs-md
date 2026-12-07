@@ -27,11 +27,37 @@ Procedure
 
 </div>
 
-1.  In the OpenShift Container Platform web console, click **Ecosystem** → **Installed Operators**.
+1.  Optional: If you enabled the HTTP add-on, use the OpenShift CLI (`oc`) to perform the following steps:
 
-2.  Switch to the **openshift-keda** project.
+    1.  Delete the `InterceptorRoute` resources by running the following command:
 
-3.  Remove the `KedaController` custom resource.
+        ``` terminal
+        $ oc delete interceptorroutes.http.keda.sh --all --all-namespaces
+        ```
+
+        If the command reports that the resource type was not found, the HTTP add-on custom resource definition is not installed or not configured. Continue with the next step.
+
+    2.  Delete any `ScaledObject` CRs:
+
+        <div class="formalpara">
+
+        <div class="title">
+
+        Example command
+
+        </div>
+
+        ``` terminal
+        $ oc delete scaledobjects --all --all-namespaces
+        ```
+
+        </div>
+
+2.  In the OpenShift Container Platform web console, click **Ecosystem** → **Installed Operators**.
+
+3.  Switch to the **openshift-keda** project.
+
+4.  Remove the `KedaController` custom resource. Deleting this resource also removes the HTTP add-on components when the add-on is enabled.
 
     1.  Find the **CustomMetricsAutoscaler** Operator and click the **KedaController** tab.
 
@@ -39,7 +65,7 @@ Procedure
 
     3.  Click **Uninstall**.
 
-4.  Remove the Custom Metrics Autoscaler Operator:
+5.  Remove the Custom Metrics Autoscaler Operator:
 
     1.  Click **Ecosystem** → **Installed Operators**.
 
@@ -47,7 +73,7 @@ Procedure
 
     3.  Click **Uninstall**.
 
-5.  Optional: Use the OpenShift CLI to remove the custom metrics autoscaler components:
+6.  Optional: Use the OpenShift CLI to remove the custom metrics autoscaler components:
 
     1.  Delete the custom metrics autoscaler CRDs:
 
@@ -91,13 +117,13 @@ Procedure
         $ oc delete clusterrolebinding.keda.sh-v1alpha1-admin
         ```
 
-6.  Delete the custom metrics autoscaler project:
+7.  Delete the custom metrics autoscaler project:
 
     ``` terminal
     $ oc delete project openshift-keda
     ```
 
-7.  Delete the Cluster Metric Autoscaler Operator:
+8.  Delete the Cluster Metric Autoscaler Operator:
 
     ``` terminal
     $ oc delete operator/openshift-custom-metrics-autoscaler-operator.openshift-keda

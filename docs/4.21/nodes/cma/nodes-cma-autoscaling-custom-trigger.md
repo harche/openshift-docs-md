@@ -2,6 +2,8 @@ Triggers, also known as scalers, provide the metrics that the Custom Metrics Aut
 
 The custom metrics autoscaler currently supports the Prometheus, CPU, memory, Apache Kafka, and cron triggers.
 
+To scale a workload on incoming HTTP traffic, use the HTTP Add-on. Create an `InterceptorRoute` custom resource and a scaled object that uses the `external-push` trigger. as described in "Scaling applications based on HTTP traffic".
+
 You use a `ScaledObject` or `ScaledJob` custom resource to configure triggers for specific objects, as described in the sections that follow.
 
 You can configure a certificate authority [to use with your scaled objects](../../nodes/cma/nodes-cma-autoscaling-custom-trigger-auth.xml#nodes-cma-autoscaling-custom-trigger-auth) or [for all scalers in the cluster](../../nodes/cma/nodes-cma-autoscaling-custom.xml#nodes-cma-autoscaling-custom-ca_nodes-cma-autoscaling-custom).
@@ -357,18 +359,6 @@ Procedure
 
 </div>
 
-<div>
-
-<div class="title">
-
-Additional resources
-
-</div>
-
-- [Understanding custom metrics autoscaler trigger authentications](../../nodes/cma/nodes-cma-autoscaling-custom-trigger-auth.xml#nodes-cma-autoscaling-custom-trigger-auth)
-
-</div>
-
 # Understanding the CPU trigger
 
 You can scale pods based on CPU metrics. This trigger uses cluster metrics as the source for metrics.
@@ -668,3 +658,9 @@ Specifies the target relation between the scaled workload and the number of pods
 
 `spec.triggers[].metadata.activationValue`
 Specifies the target value for scaler activation phase. The default is `0`. This parameter is optional.
+
+# Additional resources
+
+- [Understanding custom metrics autoscaler trigger authentications](../../nodes/cma/nodes-cma-autoscaling-custom-trigger-auth.xml#nodes-cma-autoscaling-custom-trigger-auth)
+
+- [Scaling applications based on HTTP traffic](../../nodes/cma/nodes-cma-autoscaling-custom-http-add-on.xml#nodes-cma-autoscaling-custom-http-add-on)

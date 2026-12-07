@@ -2,7 +2,7 @@ As a developer, you can use Custom Metrics Autoscaler Operator for Red Hat OpenS
 
 The Custom Metrics Autoscaler Operator is an optional Operator, based on the Kubernetes Event Driven Autoscaler (KEDA), that allows workloads to be scaled using additional metrics sources other than pod metrics.
 
-The custom metrics autoscaler currently supports only the Prometheus, CPU, memory, and Apache Kafka metrics.
+The custom metrics autoscaler supports the Prometheus, CPU, memory, Apache Kafka, and cron metrics. To scale a workload based on incoming HTTP requests, enable the HTTP Add-on.
 
 The Custom Metrics Autoscaler Operator scales your pods up and down based on custom, external metrics from specific applications. Your other applications continue to use other scaling methods. You configure *triggers*, also known as scalers, which are the source of events and metrics that the custom metrics autoscaler uses to determine how to scale. The custom metrics autoscaler uses a metrics API to convert the external metrics to a form that OpenShift Container Platform can use. The custom metrics autoscaler creates a horizontal pod autoscaler (HPA) that performs the actual scaling.
 
@@ -36,6 +36,20 @@ The activation value has more priority than the scaling value in case of differe
 
 7.  If the metrics are in a range specified by the `minReplicaCount` value, the custom metrics autoscaler controller disables all scaling, and leaves the replica count at a fixed level. If the metrics exceed that range, the custom metrics autoscaler controller enables scaling and allows the HPA to scale the workload. While scaling is disabled, the HPA does not take any action.
 
+# Scaling workloads on HTTP traffic
+
+HTTP requests are not stored in a queue that the custom metrics autoscaler can measure. The HTTP Add-on places an interceptor proxy in the request path. The interceptor counts requests and can hold a request while a workload scales up from zero replicas. A scaler reports those counts to the custom metrics autoscaler.
+
+1.  A client request reaches the interceptor through an OpenShift Container Platform route.
+
+2.  The interceptor matches the request to an `InterceptorRoute` custom resource, counts the request, and forwards it to the workload. If the workload has no ready pods, the interceptor holds the request until a pod is ready.
+
+3.  The scaler aggregates the counts from the interceptor.
+
+4.  The Custom Metrics Autoscaler scales the workload from zero to one replica when the request rate or concurrency is greater than zero. After one pod is running, the HPA adds replicas when the metric exceeds the configured value.
+
+The HTTP Add-on is optional. Enable it before you create an `InterceptorRoute` custom resource. For more information, see "Scaling applications based on HTTP traffic".
+
 # Custom CA certificates for the Custom Metrics Autoscaler
 
 By default, the Custom Metrics Autoscaler Operator uses automatically-generated service CA certificates to connect to on-cluster services.
@@ -46,3 +60,7 @@ The config maps can contain one or more certificate files that contain one or mo
 
 > [!NOTE]
 > If you later update the config map to add additional certificates, you must restart the `keda-operator-*` pod for the changes to take effect.
+
+# Additional resources
+
+- [Scaling applications based on HTTP traffic](../../nodes/cma/nodes-cma-autoscaling-custom-http-add-on.xml#nodes-cma-autoscaling-custom-http-add-on)

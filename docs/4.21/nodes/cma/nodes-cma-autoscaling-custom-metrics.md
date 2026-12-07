@@ -1,5 +1,8 @@
 The Custom Metrics Autoscaler Operator exposes ready-to-use metrics that it pulls from the on-cluster monitoring component. You can query the metrics by using the Prometheus Query Language (PromQL) to analyze and diagnose issues. All metrics are reset when the controller pod restarts.
 
+> [!NOTE]
+> The optional HTTP Add-on extension exposes specific HTTP metrics required for autoscaling. The HTTP add-on interceptor and scaler expose their own Prometheus metrics on port 2223. Those metrics are not the Operator metrics in this section. The autoscaler uses request counts that the scaler reads from the interceptor. The current value of that scaler metric is reported in the `keda_scaler_metrics_value` metric.
+
 # Access performance metrics
 
 You can access the metrics and run queries by using the OpenShift Container Platform web console.
@@ -47,3 +50,7 @@ The Custom Metrics Autoscaler Admission webhook also exposes the following Prome
 | `keda_scaled_object_validation_errors` | The number of validation errors. |
 
 Custom Metrics Autoscaler Admission webhook metrics
+
+# Additional resources
+
+- [Scaling applications based on HTTP traffic](../../nodes/cma/nodes-cma-autoscaling-custom-http-add-on.xml#nodes-cma-autoscaling-custom-http-add-on)

@@ -1363,7 +1363,7 @@
 - **Worker nodes for single-node OpenShift clusters**
   - [Adding worker nodes to single-node OpenShift clusters](nodes/nodes/nodes-sno-worker-nodes.md)
 - [Node metrics dashboard](nodes/nodes-dashboard-using.md)
-- [Manage secure signatures with sigstore](nodes/nodes-sigstore-using.md)
+- [Manage secure signatures with Sigstore](nodes/nodes-sigstore-using.md)
 
 ### Windows Container Support for OpenShift
 

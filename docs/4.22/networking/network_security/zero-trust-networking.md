@@ -100,7 +100,7 @@ It is important to be able to trust that the software running the services in yo
 
 Leverage:
 
-- OpenShift Container Platform: Secureboot can ensure that the nodes in the cluster are running trusted software, so the platform itself (including the container runtime) have not been tampered with. You can configure OpenShift Container Platform to only run images that have been [signed by certain signatures](../../security/container_security/security-container-signature.xml#security-container-signature).
+- OpenShift Container Platform: Secure Boot can help ensure that the nodes in the cluster are running trusted software. As a result, you know that the platform itself, including the container runtime, has not been tampered with.
 
 - [Red Hat Trusted Artifact Signer](https://catalog.redhat.com/software/container-stacks/detail/6525b71aa53de2eb01ac9628): This can be used in a trusted build chain and produce signed container images.
 
