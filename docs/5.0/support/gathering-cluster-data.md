@@ -1902,7 +1902,7 @@ Procedure
     > [!NOTE]
     > OpenShift Container Platform 4.17 cluster nodes running Red Hat Enterprise Linux CoreOS (RHCOS) are immutable and rely on Operators to apply cluster changes. Accessing cluster nodes by using SSH is not recommended. However, if the OpenShift Container Platform API is not available, or the kubelet is not properly functioning on the target node, `oc` operations will be impacted. In such situations, it is possible to access nodes using `ssh core@<node>.<cluster_name>.<base_domain>` instead.
 
-4.  Collect a `sosreport` archive.
+4.  Collect a `sosreport` archive by using the following commands:
 
     1.  Run the `sos report` command to collect necessary troubleshooting data on `crio` and `podman`:
 
@@ -1910,20 +1910,21 @@ Procedure
         # sudo sos report -k crio.all=on -k crio.logs=on  -k podman.all=on -k podman.logs=on
         ```
 
-        where
-        - `-k` enables you to define `sosreport` plugin parameters outside of the defaults.
+        Use the `-k` parameter to define a list of `sosreport` plugin parameters outside of the defaults.
 
-    2.  Optional: To include information on OVN-Kubernetes networking configurations from a node in your report, run the following command:
+        Alternatively, you can include all the logs from a node in your report by running the following command:
 
         ``` terminal
         # sudo sos report --all-logs
         ```
 
-    3.  Press **Enter** when prompted, to continue.
+        The `--all-logs` option disables log truncation, so the `sosreport` archive includes complete and rotated log files from all plugins, not just the most recent entries. This can result in a larger archive than necessary.
 
-    4.  Provide the Red Hat Support case ID. `sosreport` adds the ID to the archive’s file name.
+    2.  Press **Enter** when prompted, to continue.
 
-    5.  The `sosreport` output provides the archive’s location and checksum. The following sample output references support case ID `01234567`:
+    3.  Provide the Red Hat Support case ID. `sosreport` adds the ID to the archive’s file name.
+
+    4.  The `sosreport` output provides the archive’s location and checksum. The following sample output references support case ID `01234567`:
 
         ``` terminal
         Your sosreport has been generated and saved in:
@@ -2033,7 +2034,7 @@ Procedure
     > [!NOTE]
     > If an existing `toolbox` pod is already running, the `toolbox` command outputs `'toolbox-' already exists. Trying to start…​`. Remove the running toolbox container with `podman rm toolbox-` and spawn a new toolbox container, to avoid issues with `sosreport` plugins.
 
-5.  Collect a `sosreport` archive.
+5.  Collect a `sosreport` archive by using the following commands:
 
     1.  Run the `sos report` command to collect necessary troubleshooting data on `crio` and `podman`:
 
@@ -2041,20 +2042,21 @@ Procedure
         # sos report -k crio.all=on -k crio.logs=on  -k podman.all=on -k podman.logs=on
         ```
 
-        where
-        - `-k` enables you to define `sosreport` plugin parameters outside of the defaults.
+        Use the `-k` parameter to define a list of `sosreport` plugin parameters outside of the defaults.
 
-    2.  Optional: To include information on OVN-Kubernetes networking configurations from a node in your report, run the following command:
+        Alternatively, you can include all the logs from a node in your report by running the following command:
 
         ``` terminal
         # sos report --all-logs
         ```
 
-    3.  Press **Enter** when prompted, to continue.
+        The `--all-logs` option disables log truncation, so the `sosreport` archive includes complete and rotated log files from all plugins, not just the most recent entries. This can result in a larger archive than necessary.
 
-    4.  Provide the Red Hat Support case ID. `sosreport` adds the ID to the archive’s file name.
+    2.  Press **Enter** when prompted, to continue.
 
-    5.  The `sosreport` output provides the archive’s location and checksum. The following sample output references support case ID `01234567`:
+    3.  Provide the Red Hat Support case ID. `sosreport` adds the ID to the archive’s file name.
+
+    4.  The `sosreport` output provides the archive’s location and checksum. The following sample output references support case ID `01234567`:
 
         ``` terminal
         Your sosreport has been generated and saved in:
